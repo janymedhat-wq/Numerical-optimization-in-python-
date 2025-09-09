@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="robotics.png">
+  <script type="text/javascript" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  
+  <title>Numerical optimization with python- Book</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; }
+    header { background:yellow; color: brown; padding: 10px; text-align: center; }
+    #sidebar { width: 250px; background: #f4f4f4; padding: 10px; height: 100vh; overflow-y: auto; }
+    #content { flex: 1; padding: 20px; }
+    a { text-decoration: none; color: #003366; display: block; margin: 5px 0; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 150px; margin: 10px auto; display: block; }
+    .chapter { margin-bottom: 40px; }
+  </style>
+    </header>
+</head>
+<body>
+  <div id="sidebar">
+    <img src="numeircal optimization.png" alt="Book Cover">
+   <p><i>Numerical optimization with Python</i></p>
+
+    <p><strong>Author: Medhat ullah</strong></p>
+    <nav>
+       
+    <nav>
+  <ul>
+    <!-- <li><a href="#chapter1">Introduction</a></li> -->
+    <li><a href="#ch1">1. Introduction to Numerical Optimization</a>
+      <ul>
+        <li><a href="#ch1-1">1.1 What is Optimization?</a></li>
+        <li><a href="#ch1-2">1.2 Applications in Science & Engineering</a></li>
+        <li><a href="#ch1-3">1.3 Python as a Tool</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch2">2. Mathematical Foundations</a>
+      <ul>
+        <li><a href="#ch2-1">2.1 Linear Algebra Refresher</a></li>
+        <li><a href="#ch2-2">2.2 Calculus & Gradients</a></li>
+        <li><a href="#ch2-3">2.3 Convexity & Optimality Conditions</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch3">3. Unconstrained Optimization</a>
+      <ul>
+        <li><a href="#ch3-1">3.1 Gradient Descent</a></li>
+        <li><a href="#ch3-2">3.2 Newton’s Method</a></li>
+        <li><a href="#ch3-3">3.3 Quasi-Newton Methods</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch4">4. Constrained Optimization</a>
+      <ul>
+        <li><a href="#ch4-1">4.1 Equality Constraints</a></li>
+        <li><a href="#ch4-2">4.2 Inequality Constraints</a></li>
+        <li><a href="#ch4-3">4.3 Lagrange Multipliers</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch5">5. Linear & Quadratic Programming</a>
+      <ul>
+        <li><a href="#ch5-1">5.1 Linear Programming Basics</a></li>
+        <li><a href="#ch5-2">5.2 Simplex Algorithm</a></li>
+        <li><a href="#ch5-3">5.3 Quadratic Programming</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch6">6. Nonlinear Optimization</a>
+      <ul>
+        <li><a href="#ch6-1">6.1 Nonlinear Equations</a></li>
+        <li><a href="#ch6-2">6.2 Interior-Point Methods</a></li>
+        <li><a href="#ch6-3">6.3 Trust-Region Methods</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch7">7. Stochastic Optimization</a>
+      <ul>
+        <li><a href="#ch7-1">7.1 Random Search</a></li>
+        <li><a href="#ch7-2">7.2 Simulated Annealing</a></li>
+        <li><a href="#ch7-3">7.3 Genetic Algorithms</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch8">8. Optimization in Machine Learning</a>
+      <ul>
+        <li><a href="#ch8-1">8.1 Loss Functions</a></li>
+        <li><a href="#ch8-2">8.2 SGD & Mini-batch Methods</a></li>
+        <li><a href="#ch8-3">8.3 Regularization</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch9">9. Advanced Topics</a>
+      <ul>
+        <li><a href="#ch9-1">9.1 Multi-objective Optimization</a></li>
+        <li><a href="#ch9-2">9.2 Robust Optimization</a></li>
+        <li><a href="#ch9-3">9.3 Global vs Local Optima</a></li>
+      </ul>
+    </li>
+    
+    <li><a href="#ch10">10. Practical Projects in Python</a>
+      <ul>
+        <li><a href="#ch10-1">10.1 Portfolio Optimization</a></li>
+        <li><a href="#ch10-2">10.2 Control Systems Tuning</a></li>
+        <li><a href="#ch10-3">10.3 Training Neural Networks</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+     
+
+
+   
+    </nav>
+  </div>
+  
+
+  <div id="content">
+    <header>
+      <h1 style="font-family: Georgia, 'Times New Roman', Times, serif;">Numerical optimization with python</h1>
+      <p>Author: Medhat Ullah</p>
+
+
+      
+  <strong>Chapter 1: Introduction to Numerical Optimization</strong><br><br>
+  Optimization is an important tool in decision science and in the analysis of physical
+systems. To make use of this tool, we must first identify some objective, a quantitative measure
+of the performance of the system under study. This objective could be profit, time, potential
+energy, or any quantity or combination of quantities that can be represented by a single
+number. The objective depends on certain characteristics of the system, called variables or
+unknowns. Our goal is to find values of the variables that optimize the objective. Often the
+variables are restricted, or constrained, in some way. For instance, quantities such as electron
+density in a molecule and the interest rate on a loan cannot be negative.
+The process of identifying objective, variables, and constraints for a given problem is
+known as modeling. Construction of an appropriate model is the first step—sometimes the
+most important step—in the optimization process. If the model is too simplistic, it will not
+give useful insights into the practical problem. If it is too complex, it may be too difficult to
+solve.
+Once the model has been formulated, an optimization algorithm can be used to
+find its solution, usually with the help of a computer. There is no universal optimization
+algorithm but rather a collection of algorithms, each of which is tailored to a particular type
+of optimization problem. The responsibility of choosing the algorithm that is appropriate
+for a specific application often falls on the user. This choice is an important one, as it may
+determine whether the problem is solved rapidly or slowly and, indeed, whether the solution
+is found at all.
+After an optimization algorithm has been applied to a model, the results must be
+interpreted. The solution of the model may not be a good solution to the practical problem.
+After an optimization algorithm has been applied to the model, we must be able to
+recognize whether it has succeeded in its task of finding a solution. In many cases, there
+are elegant mathematical expressions known as optimality conditions for checking that the
+current set of variables is indeed the solution of the problem. If the optimality conditions are
+not satisfied, they may give useful information on how the current estimate of the solution
+can be improved. The model may be improved by applying techniques such as sensitivity
+analysis, which reveals the sensitivity of the solution to changes in the model and data.
+Interpretation of the solution in terms of the application may also suggest ways in which the
+model can be refined or improved (or corrected). If any changes are made to the model, the
+optimization problem is solved anew, and the process repeats.
+
+<h1 style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+"> Mathematical Formulation</h1>
+
+  Optimization is the science of finding the "best" solution under a set of conditions. 
+  Formally, we often deal with problems of the type:
+  \[
+    \min_{x \in \mathbb{R}^n} f(x)
+  \]
+  where \(f(x)\) is an objective (or cost) function that maps decision variables \(x\) 
+  into a real number. The goal is to minimize (or sometimes maximize) this function.  
+
+  <br><br>
+  <strong>1.1 What is Optimization?</strong><br>
+  Optimization is everywhere in science and engineering. For example:
+  <ul>
+    <li>In physics: minimizing energy configurations of a system.</li>
+    <li>In finance: maximizing portfolio returns while minimizing risk.</li>
+    <li>In machine learning: minimizing loss functions during model training.</li>
+  </ul>
+  We can think of optimization as a process of searching for the "best compromise" among competing objectives.  
+
+  <br>
+  <strong>1.2 Objective Functions</strong><br>
+  An <em>objective function</em> is a mathematical representation of what we want to optimize.  
+  For example, suppose we want to fit a straight line \(y = mx + b\) to some data points \((x_i, y_i)\).  
+  The least squares error function is:
+  \[
+    f(m, b) = \sum_{i=1}^N (y_i - (mx_i + b))^2
+  \]
+  Minimizing this function gives the optimal slope \(m\) and intercept \(b\).  
+
+  <br>
+  <strong>1.3 Constraints</strong><br>
+  Sometimes, solutions must satisfy constraints.  
+  A general constrained optimization problem is written as:
+  \[
+    \begin{aligned}
+      \min_{x \in \mathbb{R}^n} \quad & f(x) \\
+      \text{subject to} \quad & g_i(x) \leq 0, \quad i = 1, \dots, m \\
+                               & h_j(x) = 0, \quad j = 1, \dots, p
+    \end{aligned}
+  \]
+  where \(g_i(x)\) are inequality constraints and \(h_j(x)\) are equality constraints.  
+
+  <br>
+  <strong>1.4 Convexity</strong><br>
+  A key concept in optimization is convexity.  
+  A set \(C \subseteq \mathbb{R}^n\) is convex if for any two points \(x_1, x_2 \in C\),
+  the line segment between them is also in \(C\):
+  \[
+    \lambda x_1 + (1 - \lambda)x_2 \in C, \quad \forall \lambda \in [0, 1].
+  \]
+  A function \(f(x)\) is convex if:
+  \[
+    f(\lambda x_1 + (1-\lambda)x_2) \leq \lambda f(x_1) + (1-\lambda)f(x_2).
+  \]
+  Convex optimization problems are particularly nice because any local minimum is also a global minimum.  
+
+  <br>
+  <strong>1.5 Optimization with Python</strong><br>
+  Python provides a rich ecosystem of libraries for optimization, such as:
+  <ul>
+    <li><code>NumPy</code> for vectorized computations</li>
+    <li><code>SciPy.optimize</code> for root-finding and optimization routines</li>
+    <li><code>CVXPY</code> for convex optimization</li>
+    <li><code>PyTorch</code> and <code>TensorFlow</code> for machine learning optimization</li>
+  </ul>
+
+  Example: using <code>SciPy</code> to minimize a simple quadratic function:
+  <pre><code class="language-python">
+import numpy as np
+from scipy.optimize import minimize
+
+# Define objective function
+f = lambda x: x[0]**2 + 3*x[1]**2 + 2*x[0]*x[1]
+
+# Initial guess
+x0 = np.array([1, 1])
+
+# Solve
+res = minimize(f, x0)
+print("Optimal solution:", res.x)
+  </code></pre>
+
+  <br>
+  <strong>1.6 Summary</strong><br>
+  - Optimization is about minimizing or maximizing functions under constraints. <br>
+  - Objective functions represent the problem mathematically. <br>
+  - Convexity ensures global solutions. <br>
+  - Python is a powerful language for practical optimization. <br><br>
+
+  In the next chapter, we will explore the <em>Mathematical Foundations</em> of optimization, 
+  including linear algebra, gradients, and convex analysis, which form the theoretical backbone 
+  of all modern optimization algorithms.
+</p>
+
+
+<p id="chapter2">
+  <strong>Chapter 2: Mathematical Foundations</strong><br><br>
+
+  Optimization is built on a solid base of mathematics — primarily <em>linear algebra</em>, <em>calculus</em>, and <em>convex analysis</em>. 
+  In this chapter, we will review the key tools that will be used throughout the book.  
+
+  <br><br>
+  <strong>2.1 Linear Algebra Refresher</strong><br>
+  Vectors and matrices form the building blocks of optimization problems.  
+
+  A vector in \( \mathbb{R}^n \) is written as:
+  \[
+    x = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+  \]
+  A matrix in \( \mathbb{R}^{m \times n} \) is:
+  \[
+    A = \begin{bmatrix}
+    a_{11} & a_{12} & \cdots & a_{1n} \\
+    a_{21} & a_{22} & \cdots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{m1} & a_{m2} & \cdots & a_{mn}
+    \end{bmatrix}
+  \]
+
+  <em>Norms</em> measure vector length:
+  \[
+    \|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}, \quad 
+    \|x\|_1 = \sum_{i=1}^n |x_i|, \quad
+    \|x\|_\infty = \max_i |x_i|
+  \]
+
+  <em>Matrix multiplication</em>:  
+  \[
+    y = Ax \quad \text{where} \quad y_i = \sum_{j=1}^n a_{ij}x_j
+  \]
+
+  <em>Eigenvalues and eigenvectors:</em> for square \(A \in \mathbb{R}^{n \times n}\), 
+  \[
+    Av = \lambda v
+  \]
+  where \(\lambda\) is an eigenvalue and \(v\) is a corresponding eigenvector. These concepts play a role in stability analysis and optimization algorithms (e.g., Newton’s method).
+
+  <br><br>
+  <strong>2.2 Calculus & Gradients</strong><br>
+  Optimization requires differentiation to compute directions of descent.  
+
+  For a scalar function \( f(x) \) of a single variable:
+  \[
+    f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+  \]
+
+  For a multivariable function \( f : \mathbb{R}^n \to \mathbb{R} \):
+  \[
+    \nabla f(x) = 
+    \begin{bmatrix}
+      \frac{\partial f}{\partial x_1} \\
+      \frac{\partial f}{\partial x_2} \\
+      \vdots \\
+      \frac{\partial f}{\partial x_n}
+    \end{bmatrix}
+  \]
+
+  <em>Example:</em>  
+  If \( f(x, y) = x^2 + 3y^2 \), then:
+  \[
+    \nabla f(x, y) = \begin{bmatrix} 2x \\ 6y \end{bmatrix}
+  \]
+
+  <em>Hessian Matrix:</em> second-order derivatives compactly written as:
+  \[
+    H_f(x) = \nabla^2 f(x) = 
+    \begin{bmatrix}
+      \frac{\partial^2 f}{\partial x_1^2} & \cdots & \frac{\partial^2 f}{\partial x_1 \partial x_n} \\
+      \vdots & \ddots & \vdots \\
+      \frac{\partial^2 f}{\partial x_n \partial x_1} & \cdots & \frac{\partial^2 f}{\partial x_n^2}
+    \end{bmatrix}
+  \]
+
+  The gradient gives the steepest ascent direction, while the negative gradient is the steepest descent direction. The Hessian gives curvature information.  
+
+  <br><br>
+  <strong>2.3 Convexity & Optimality Conditions</strong><br>
+  Convexity is a cornerstone of optimization theory.  
+
+  A set \( C \subseteq \mathbb{R}^n \) is convex if:
+  \[
+    \lambda x + (1-\lambda) y \in C, \quad \forall x, y \in C, \; \forall \lambda \in [0,1]
+  \]
+
+  A function \( f: \mathbb{R}^n \to \mathbb{R} \) is convex if:
+  \[
+    f(\lambda x + (1-\lambda)y) \leq \lambda f(x) + (1-\lambda)f(y)
+  \]
+
+  <em>First-order optimality condition:</em>  
+  If \(x^*\) is a local minimizer of differentiable \(f(x)\), then:
+  \[
+    \nabla f(x^*) = 0
+  \]
+
+  <em>Second-order condition:</em>  
+  If \(x^*\) is a local minimizer, then the Hessian must be positive semidefinite at that point:
+  \[
+    \nabla^2 f(x^*) \succeq 0
+  \]
+
+  <em>Example:</em>  
+  Consider \( f(x) = x^2 + 4x + 5 \).  
+  Gradient: \(\nabla f(x) = 2x + 4\).  
+  Setting derivative to zero:
+  \[
+    2x + 4 = 0 \quad \implies \quad x^* = -2
+  \]
+  Hessian: \(\nabla^2 f(x) = 2 > 0\).  
+  Therefore, \(x^* = -2\) is a strict local (and global) minimum.  
+
+  <br><br>
+  <strong>Summary</strong><br>
+  - Linear algebra provides the tools for representing optimization problems in high dimensions. <br>
+  - Calculus gives gradients and Hessians, essential for descent methods. <br>
+  - Convexity ensures global optimality and gives strong theoretical guarantees. <br><br>
+
+  Next, we will move to algorithms that <em>use these mathematical foundations</em>, starting with gradient descent in Chapter 3.
+</p>
+
+
+  
+<p id="chapter3" style="font-size:18px; line-height:1.8;">
+<b>Chapter 3: Unconstrained Optimization</b><br><br>
+
+Unconstrained optimization deals with finding the minimum (or maximum) of a function <span style="font-family: 'Times New Roman', serif;">\(f: \mathbb{R}^n \to \mathbb{R}\)</span> without any constraints on the variables. Mathematically, it seeks <span style="font-family: 'Times New Roman', serif;">\(\mathbf{x}^* \in \mathbb{R}^n\)</span> such that
+\[
+f(\mathbf{x}^*) = \min_{\mathbf{x} \in \mathbb{R}^n} f(\mathbf{x}).
+\]
+The solution requires studying the function's gradient and curvature properties. Here, we explore the most commonly used methods: Gradient Descent, Newton’s Method, and Quasi-Newton Methods.<br><br>
+
+<b>3.1 Gradient Descent</b><br>
+Gradient Descent is an iterative first-order optimization method that moves in the direction of the steepest decrease of the function. Given a starting point <span style="font-family: 'Times New Roman', serif;">\(\mathbf{x}_0\)</span>, the update rule is:
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha_k \nabla f(\mathbf{x}_k),
+\]
+where <span style="font-family: 'Times New Roman', serif;">\(\alpha_k > 0\)</span> is the step size or learning rate, and <span style="font-family: 'Times New Roman', serif;">\(\nabla f(\mathbf{x}_k)\)</span> is the gradient at iteration \(k\). The gradient points in the direction of steepest ascent, so moving in the negative gradient direction decreases the function.  
+
+For convergence, the step size can be chosen via line search methods such as the Armijo rule:
+\[
+f(\mathbf{x}_k - \alpha \nabla f(\mathbf{x}_k)) \le f(\mathbf{x}_k) - c \alpha \|\nabla f(\mathbf{x}_k)\|^2, \quad 0 < c < 1.
+\]
+Gradient Descent is simple and effective but may converge slowly for ill-conditioned problems where the Hessian has widely varying eigenvalues.<br><br>
+
+<b>3.2 Newton’s Method</b><br>
+Newton’s Method is a second-order method that uses the Hessian matrix <span style="font-family: 'Times New Roman', serif;">\(\mathbf{H}_f(\mathbf{x}) = \nabla^2 f(\mathbf{x})\)</span> to incorporate curvature information, allowing faster convergence near a minimum. The update rule is:
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{H}_f(\mathbf{x}_k)^{-1} \nabla f(\mathbf{x}_k).
+\]
+Here, <span style="font-family: 'Times New Roman', serif;">\(\mathbf{H}_f(\mathbf{x}_k)\)</span> must be positive definite to ensure the update moves towards a minimum. The method can converge quadratically near the optimum if the function is twice continuously differentiable.  
+
+For example, for a quadratic function
+\[
+f(\mathbf{x}) = \frac{1}{2}\mathbf{x}^\top \mathbf{Q} \mathbf{x} - \mathbf{b}^\top \mathbf{x},
+\]
+the Newton update finds the exact minimum in one step:
+\[
+\mathbf{x}_{k+1} = \mathbf{Q}^{-1}\mathbf{b}.
+\]
+Despite its fast convergence, Newton’s Method is computationally expensive in high dimensions because computing and inverting the Hessian requires \(O(n^3)\) operations.<br><br>
+
+<b>3.3 Quasi-Newton Methods</b><br>
+Quasi-Newton Methods aim to approximate Newton’s Method while avoiding the costly Hessian computation. They iteratively build an estimate <span style="font-family: 'Times New Roman', serif;">\(\mathbf{B}_k \approx \mathbf{H}_f(\mathbf{x}_k)\)</span> of the Hessian using gradient information. The general update is:
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{B}_k^{-1} \nabla f(\mathbf{x}_k).
+\]
+A widely used algorithm is the BFGS (Broyden-Fletcher-Goldfarb-Shanno) method, which updates the Hessian approximation as:
+\[
+\mathbf{B}_{k+1} = \mathbf{B}_k + \frac{\mathbf{y}_k \mathbf{y}_k^\top}{\mathbf{y}_k^\top \mathbf{s}_k} - \frac{\mathbf{B}_k \mathbf{s}_k \mathbf{s}_k^\top \mathbf{B}_k}{\mathbf{s}_k^\top \mathbf{B}_k \mathbf{s}_k},
+\]
+where
+\[
+\mathbf{s}_k = \mathbf{x}_{k+1} - \mathbf{x}_k, \quad \mathbf{y}_k = \nabla f(\mathbf{x}_{k+1}) - \nabla f(\mathbf{x}_k).
+\]
+Quasi-Newton methods combine the fast convergence of Newton’s Method with lower computational cost, making them practical for large-scale problems.  
+
+In summary, unconstrained optimization methods range from simple first-order techniques like Gradient Descent to more sophisticated second-order and quasi-Newton methods. The choice depends on problem size, smoothness, and the availability of derivative information.  
+
+</p>
+
+<p id="chapter4" style="font-size:18px; line-height:1.8;">
+<b>Chapter 4: Constrained Optimization</b><br><br>
+
+Constrained optimization deals with optimizing a function <span style="font-family: 'Times New Roman', serif;">\(f: \mathbb{R}^n \to \mathbb{R}\)</span> subject to restrictions on the variables. These restrictions can take the form of equality constraints, inequality constraints, or both. Formally, the problem can be written as:
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n} f(\mathbf{x}) \quad \text{subject to} \quad
+\begin{cases}
+g_i(\mathbf{x}) = 0, & i = 1, \dots, m \\
+h_j(\mathbf{x}) \le 0, & j = 1, \dots, p
+\end{cases}
+\]
+where \(g_i(\mathbf{x})\) are equality constraints and \(h_j(\mathbf{x})\) are inequality constraints.<br><br>
+
+<b>4.1 Equality Constraints</b><br>
+For optimization with equality constraints \(g_i(\mathbf{x}) = 0\), one powerful approach is to use the method of Lagrange multipliers. Introducing a vector of multipliers \(\boldsymbol{\lambda} \in \mathbb{R}^m\), we define the Lagrangian function:
+\[
+\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}) = f(\mathbf{x}) + \sum_{i=1}^{m} \lambda_i g_i(\mathbf{x}).
+\]
+The necessary conditions for a local optimum (the first-order conditions) are:
+\[
+\nabla_\mathbf{x} \mathcal{L}(\mathbf{x}^*, \boldsymbol{\lambda}^*) = \nabla f(\mathbf{x}^*) + \sum_{i=1}^{m} \lambda_i^* \nabla g_i(\mathbf{x}^*) = 0,
+\quad
+g_i(\mathbf{x}^*) = 0, \quad i=1,\dots,m.
+\]
+These conditions ensure that the gradient of the objective function lies in the span of the gradients of the constraints.<br><br>
+
+<b>4.2 Inequality Constraints</b><br>
+When the optimization problem involves inequality constraints \(h_j(\mathbf{x}) \le 0\), the solution must satisfy the **Karush-Kuhn-Tucker (KKT) conditions**, which generalize Lagrange multipliers. Introducing Lagrange multipliers \(\boldsymbol{\mu} \ge 0\) for the inequalities, the Lagrangian becomes:
+\[
+\mathcal{L}(\mathbf{x}, \boldsymbol{\lambda}, \boldsymbol{\mu}) = f(\mathbf{x}) + \sum_{i=1}^{m} \lambda_i g_i(\mathbf{x}) + \sum_{j=1}^{p} \mu_j h_j(\mathbf{x}).
+\]
+The KKT conditions are:
+\[
+\begin{aligned}
+&\nabla_\mathbf{x} \mathcal{L}(\mathbf{x}^*, \boldsymbol{\lambda}^*, \boldsymbol{\mu}^*) = 0,\\
+&g_i(\mathbf{x}^*) = 0, \quad i=1,\dots,m,\\
+&h_j(\mathbf{x}^*) \le 0, \quad j=1,\dots,p,\\
+&\mu_j^* \ge 0, \quad j=1,\dots,p,\\
+&\mu_j^* h_j(\mathbf{x}^*) = 0, \quad j=1,\dots,p.
+\end{aligned}
+\]
+The last condition, called **complementary slackness**, ensures that either the constraint is active (\(h_j(\mathbf{x}^*) = 0\)) with \(\mu_j^* > 0\), or inactive (\(h_j(\mathbf{x}^*) < 0\)) with \(\mu_j^* = 0\).<br><br>
+
+<b>4.3 Lagrange Multipliers</b><br>
+The method of Lagrange multipliers provides a unified framework for equality-constrained optimization and can be extended to handle inequalities through KKT conditions. Conceptually, each multiplier \(\lambda_i\) or \(\mu_j\) represents the **sensitivity of the optimal value** to the corresponding constraint. Specifically, if the constraint \(g_i(\mathbf{x}) = 0\) is slightly relaxed, the change in the optimal objective is approximately:
+\[
+\frac{\partial f^*}{\partial g_i} = \lambda_i^*.
+\]
+This insight makes Lagrange multipliers valuable in economics, engineering, and physics, where constraints represent resources, conservation laws, or physical limits.<br><br>
+
+In practice, constrained optimization often requires numerical methods such as Sequential Quadratic Programming (SQP) or interior-point methods to solve large-scale problems. These methods iteratively approximate the constraints and objective, ensuring convergence to a solution that satisfies all KKT conditions.  
+
+</p>
+<p id="chapter5" style="font-size:18px; line-height:1.8;">
+<b>Chapter 5: Linear & Quadratic Programming</b><br><br>
+
+Linear and Quadratic Programming are fundamental optimization techniques widely used in operations research, economics, engineering, and data science. They are special cases of constrained optimization problems where the objective function and constraints have specific forms that allow efficient solution methods.<br><br>
+
+<b>5.1 Linear Programming Basics</b><br>
+Linear Programming (LP) deals with the optimization of a linear objective function subject to linear constraints. Formally, an LP problem can be written as:
+\[
+\begin{aligned}
+\text{maximize } & c^\top \mathbf{x} \\
+\text{subject to } & A \mathbf{x} \le \mathbf{b}, \\
+& \mathbf{x} \ge 0,
+\end{aligned}
+\]
+where \( \mathbf{x} \in \mathbb{R}^n \) is the vector of decision variables, \(c \in \mathbb{R}^n\) is the vector of objective coefficients, \(A \in \mathbb{R}^{m \times n}\) is the constraint matrix, and \(\mathbf{b} \in \mathbb{R}^m\) is the constraint bounds.  
+
+Linear programming assumes a convex feasible region defined by the intersection of hyperplanes and half-spaces. Due to this convexity, any local optimum is also a global optimum. LP is widely used in resource allocation, production planning, diet optimization, and network flow problems.<br><br>
+
+<b>5.2 Simplex Algorithm</b><br>
+The Simplex Algorithm, developed by George Dantzig, is a classical method for solving LP problems. It operates on the vertices (or “corners”) of the feasible polytope and moves along edges in a direction that improves the objective function.  
+
+Given a standard LP in canonical form:
+\[
+\text{maximize } c^\top \mathbf{x}, \quad \text{subject to } A \mathbf{x} = \mathbf{b}, \; \mathbf{x} \ge 0,
+\]
+the Simplex method follows these steps:
+<ol>
+<li>Identify a basic feasible solution (BFS) corresponding to a vertex of the feasible region.</li>
+<li>Compute the reduced costs to determine if moving along an edge can improve the objective.</li>
+<li>If improvement is possible, pivot to a new BFS; otherwise, stop (optimal solution found).</li>
+</ol>
+Mathematically, the pivot operation maintains feasibility while improving the objective:
+\[
+x_j \text{ enters the basis}, \quad x_i \text{ leaves the basis}.
+\]
+Despite exponential worst-case complexity, the Simplex Algorithm is extremely efficient in practice for large-scale LPs.<br><br>
+
+<b>5.3 Quadratic Programming</b><br>
+Quadratic Programming (QP) extends LP by allowing a **quadratic objective function** while keeping linear constraints. A standard QP problem is formulated as:
+\[
+\begin{aligned}
+\text{minimize } & \frac{1}{2} \mathbf{x}^\top Q \mathbf{x} + c^\top \mathbf{x} \\
+\text{subject to } & A \mathbf{x} \le \mathbf{b}, \\
+& \mathbf{x} \ge 0,
+\end{aligned}
+\]
+where \(Q \in \mathbb{R}^{n \times n}\) is a symmetric matrix. If \(Q\) is positive semidefinite, the problem is convex and guarantees a global minimum.  
+
+QP is commonly applied in **portfolio optimization**, where the goal is to minimize risk (variance) while achieving a target return, and in **support vector machines (SVMs)** in machine learning, where the objective is quadratic in the weights subject to linear constraints.  
+
+Solving QP typically involves **interior-point methods** or **active-set methods**, which iteratively adjust the active constraints and use second-order information to converge to the optimum. The KKT conditions for QP are:
+\[
+\begin{aligned}
+Q \mathbf{x}^* + c + A^\top \boldsymbol{\lambda}^* &= 0, \\
+A \mathbf{x}^* - \mathbf{b} &\le 0, \\
+\boldsymbol{\lambda}^* &\ge 0, \\
+\boldsymbol{\lambda}^{*\top} (A \mathbf{x}^* - \mathbf{b}) &= 0.
+\end{aligned}
+\]
+These conditions ensure both feasibility and optimality, combining the concepts of linear constraints and second-order curvature information.  
+
+In summary, Linear and Quadratic Programming provide powerful, mathematically rigorous frameworks for optimizing linear or quadratic objectives under constraints. LP uses methods like the Simplex Algorithm, while QP leverages second-order information to handle curvature, making them essential tools for modern optimization problems across engineering, finance, and AI.<br><br>
+
+</p>
+<p id="chapter6-10" style="font-size:18px; line-height:1.8;">
+<b>Chapter 6: Nonlinear Optimization</b><br><br>
+
+Nonlinear optimization deals with problems where the objective function or the constraints are nonlinear. Unlike linear or quadratic programming, nonlinear problems can exhibit multiple local minima, saddle points, and complex feasible regions, requiring more sophisticated methods for solution. Formally, a nonlinear optimization problem can be expressed as:
+\[
+\min_{\mathbf{x} \in \mathbb{R}^n} f(\mathbf{x}) \quad \text{subject to } g_i(\mathbf{x}) = 0, \; h_j(\mathbf{x}) \le 0.
+\]
+
+<b>6.1 Nonlinear Equations</b><br>
+Nonlinear optimization often involves solving nonlinear systems of equations, particularly when finding stationary points:
+\[
+\nabla f(\mathbf{x}) = 0.
+\]
+Common methods include **Newton-Raphson** and **fixed-point iterations**. For Newton-Raphson:
+\[
+\mathbf{x}_{k+1} = \mathbf{x}_k - \mathbf{H}_f(\mathbf{x}_k)^{-1} \nabla f(\mathbf{x}_k),
+\]
+where \(\mathbf{H}_f(\mathbf{x}_k)\) is the Hessian of \(f\) at \(\mathbf{x}_k\). Convergence is quadratic near a solution if the Hessian is positive definite.  
+
+<b>6.2 Interior-Point Methods</b><br>
+Interior-point methods are used for constrained nonlinear problems. The idea is to replace inequality constraints with a barrier function and solve a series of unconstrained problems:
+\[
+\min_{\mathbf{x}} f(\mathbf{x}) - \mu \sum_{j=1}^{p} \ln(-h_j(\mathbf{x})),
+\]
+where \(\mu > 0\) controls the barrier strength. As \(\mu \to 0\), the solution approaches the true constrained optimum. These methods scale well for large problems and are widely used in engineering design and optimization software.  
+
+<b>6.3 Trust-Region Methods</b><br>
+Trust-region methods optimize a local model of the objective within a “trusted” region:
+\[
+\min_{\mathbf{s}} m_k(\mathbf{s}) = f(\mathbf{x}_k) + \nabla f(\mathbf{x}_k)^\top \mathbf{s} + \frac{1}{2} \mathbf{s}^\top B_k \mathbf{s}, \quad \|\mathbf{s}\| \le \Delta_k,
+\]
+where \(B_k\) approximates the Hessian and \(\Delta_k\) is the trust-region radius. These methods are robust against poor Hessian approximations and are popular in large-scale nonlinear least squares problems.
+
+<br><br>
+<b>Chapter 7: Stochastic Optimization</b><br><br>
+
+Stochastic optimization deals with problems influenced by randomness or uncertainty, or where the objective function is expensive to compute deterministically.  
+
+<b>7.1 Random Search</b><br>
+Random search is the simplest stochastic method. It samples candidate solutions \(\mathbf{x}\) randomly and selects the best according to \(f(\mathbf{x})\). While not efficient for high-dimensional problems, it is simple and can escape local minima.  
+
+<b>7.2 Simulated Annealing</b><br>
+Simulated Annealing mimics the cooling process of metals. At each iteration, a new candidate \(\mathbf{x}_{\text{new}}\) is generated. The probability of accepting it is:
+\[
+P = \exp\left(-\frac{f(\mathbf{x}_{\text{new}}) - f(\mathbf{x}_{\text{current}})}{T}\right),
+\]
+where \(T\) is a “temperature” parameter. Initially, large steps allow exploration; as \(T \to 0\), the method converges to a minimum. This probabilistic acceptance allows escaping local minima.  
+
+<b>7.3 Genetic Algorithms</b><br>
+Genetic algorithms (GAs) are inspired by natural evolution. Candidate solutions (“individuals”) evolve using selection, crossover, and mutation. Fitness is evaluated using \(f(\mathbf{x})\). Over generations, the population converges toward high-fitness solutions. GAs are widely used in complex combinatorial optimization problems, such as scheduling, design, and machine learning hyperparameter tuning.
+
+<br><br>
+<b>Chapter 8: Optimization in Machine Learning</b><br><br>
+
+Machine learning models are trained by minimizing a **loss function** that measures the difference between predictions and true labels. Optimization plays a central role here.  
+
+<b>8.1 Loss Functions</b><br>
+Common loss functions include:
+<ul>
+<li>Mean Squared Error (MSE) for regression:
+\[
+L(\mathbf{w}) = \frac{1}{N} \sum_{i=1}^N (y_i - \hat{y}_i)^2
+\]</li>
+<li>Cross-Entropy for classification:
+\[
+L(\mathbf{w}) = -\frac{1}{N} \sum_{i=1}^N \sum_{k=1}^K y_{ik} \log(\hat{y}_{ik})
+\]</li>
+</ul>
+
+<b>8.2 SGD & Mini-batch Methods</b><br>
+Stochastic Gradient Descent (SGD) updates weights using a random subset (mini-batch) of data:
+\[
+\mathbf{w}_{k+1} = \mathbf{w}_k - \eta \nabla L_{\text{batch}}(\mathbf{w}_k),
+\]
+which improves computational efficiency and introduces noise that can help escape local minima.  
+
+<b>8.3 Regularization</b><br>
+Regularization adds penalties to the loss to prevent overfitting:
+\[
+L_{\text{reg}}(\mathbf{w}) = L(\mathbf{w}) + \lambda R(\mathbf{w}),
+\]
+where \(R(\mathbf{w})\) can be L2 (\(\|\mathbf{w}\|^2\)) or L1 (\(\|\mathbf{w}\|_1\)) penalties. Regularization encourages smooth, generalizable models.
+
+<br><br>
+<b>Chapter 9: Advanced Topics</b><br><br>
+
+<b>9.1 Multi-objective Optimization</b><br>
+Some problems have multiple competing objectives \(f_1(\mathbf{x}), f_2(\mathbf{x}), \dots\). Solutions are typically Pareto-optimal, meaning no objective can be improved without worsening another. Formally:
+\[
+\mathbf{x}^* \text{ is Pareto-optimal if } \nexists \mathbf{x} \text{ s.t. } f_i(\mathbf{x}) \le f_i(\mathbf{x}^*) \forall i, \text{ with strict inequality for some } i.
+\]
+
+<b>9.2 Robust Optimization</b><br>
+Robust optimization addresses uncertainty in constraints or objectives. The goal is to find solutions that perform well under worst-case deviations:
+\[
+\min_{\mathbf{x}} \max_{\delta \in \mathcal{U}} f(\mathbf{x}, \delta),
+\]
+where \(\mathcal{U}\) defines allowable uncertainty. This is critical in engineering, finance, and safety-critical systems.
+
+<b>9.3 Global vs Local Optima</b><br>
+Nonlinear problems often have multiple local minima. Global optimization methods aim to find the best possible solution across the entire domain. Techniques include stochastic methods (SA, GA) and branch-and-bound methods. Understanding the landscape is crucial for selecting appropriate algorithms.
+
+<br><br>
+<b>Chapter 10: Practical Projects in Python</b><br><br>
+
+<b>10.1 Portfolio Optimization</b><br>
+Modern portfolio theory seeks to maximize return while minimizing risk. Using Python’s `cvxpy` or `scipy.optimize`:
+\[
+\min_{\mathbf{w}} \frac{1}{2} \mathbf{w}^\top \Sigma \mathbf{w} - \lambda \mathbf{w}^\top \mathbf{r}, \quad \text{subject to } \mathbf{w}^\top \mathbf{1} = 1, \; \mathbf{w} \ge 0,
+\]
+where \(\Sigma\) is the covariance matrix, \(\mathbf{r}\) expected returns, and \(\lambda\) risk aversion.
+
+<b>10.2 Control Systems Tuning</b><br>
+PID or model predictive controllers can be tuned using optimization. For a PID controller with gains \(K_p, K_i, K_d\), the objective may minimize integral squared error:
+\[
+J(K_p, K_i, K_d) = \int_0^T (y(t) - y_{\text{ref}}(t))^2 dt.
+\]
+
+<b>10.3 Training Neural Networks</b><br>
+Neural networks are optimized using SGD, Adam, or RMSProp. PyTorch or TensorFlow automatically compute gradients. Loss functions (cross-entropy, MSE) and regularization are applied to improve performance. Early stopping and learning rate schedules enhance convergence.  
+
+These chapters provide a comprehensive view of modern optimization, from classical methods to cutting-edge applications in machine learning, finance, and engineering. By mastering these tools, one can solve practically any optimization problem encountered in research or industry.  
+
+</p>
